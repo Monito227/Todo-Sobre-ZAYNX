@@ -47,7 +47,7 @@
 
   [hidden]{display:none !important}
   .extra-list{list-style:none;margin:14px auto;max-width:560px;padding:0;text-align:left}
-  .extra-list li{background:rgba(255,255,255,.08);border:1px solid rgba(250,204,21,.3);border-radius:18px;padding:14px 16px;margin:10px 0;color:#e2e8f0}
+  .extra-list li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:22px 18px;margin:16px auto;max-width:560px;color:#e2e8f0}
   .extra-list h3{color:#facc15;margin:0 0 6px;font-size:20px}
   .extra-list p{margin:0 0 8px}
   .extra-list a{color:#facc15;font-weight:800}
@@ -57,6 +57,8 @@
   .owner-form input,.owner-form select{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.4);padding:10px 12px;font-size:16px;background:#fff;color:#111}
   .owner-form button{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:999px;background:#facc15;color:#713f12;font-weight:900;font-size:17px}
   .owner-note{color:#e0e7ff;font-size:15px}
+  html{scroll-behavior:smooth}
+  h2[id^="cat-"]{scroll-margin-top:24px}
 </style>
 </head>
 <body id="top">
@@ -76,9 +78,8 @@
   <div class="separador" data-zid="separador" aria-hidden="true"></div>
 
   <section class="aparte" data-zid="secciones-abajo">
-  <h2 data-zid="titulo-paginas-webs" id="paginas-webs">Páginas webs</h2>
+  <h2 data-zid="titulo-paginas-webs" id="cat-paginas_webs">Páginas webs</h2>
   <p class="hint" data-zid="hint-paginas-webs">Las páginas de mi empresa</p>
-  <ul class="extra-list" id="extras-paginas-webs" data-zid="extras-paginas-webs" aria-label="Agregados por el dueño"></ul>
   <ul class="extra-list" data-extra-cat="paginas_webs"></ul>
   <section class="card" data-zid="web-zaynx">
     <h3>✨ ZAYNX Store</h3>
@@ -95,9 +96,8 @@
     <p>Pega un enlace de Spotify y descubre la emoción de tus canciones.</p>
   </section>
 
-  <h2 data-zid="titulo-proyectos" id="proyectos">Proyectos</h2>
+  <h2 data-zid="titulo-proyectos" id="cat-proyectos">Proyectos</h2>
   <p class="hint" data-zid="hint-proyectos">Lo que estoy creando</p>
-  <ul class="extra-list" id="extras-proyectos" data-zid="extras-proyectos" aria-label="Agregados por el dueño"></ul>
   <ul class="extra-list" data-extra-cat="proyectos"></ul>
   <section class="card" data-zid="proyecto-zonkiva">
     <h3>💬 Zonkiva</h3>
@@ -108,21 +108,19 @@
     <p>"Haciendo páginas web divertidas hasta hacerme famoso".</p>
   </section>
 
-  <h2 data-zid="titulo-redes-sociales" id="redes-sociales">Redes sociales</h2>
+  <h2 data-zid="titulo-redes-sociales" id="cat-redes_sociales">Redes sociales</h2>
   <p class="hint" data-zid="hint-redes-sociales">Ahí me encuentras</p>
-  <ul class="extra-list" id="extras-redes-sociales" data-zid="extras-redes-sociales" aria-label="Agregados por el dueño"></ul>
   <ul class="extra-list" data-extra-cat="redes_sociales"></ul>
-  <div class="row" data-zid="redes-sociales">
+  <div class="row" data-zid="cat-redes_sociales">
     <a class="btn" data-zid="red-tiktok" href="#redes-sociales">🎬 TikTok</a>
     <span class="btn">💬 WhatsApp</span>
   </div>
   <p class="hint" data-zid="tiktok-text" style="margin-top:12px">En TikTok subo mi serie haciendo páginas web divertidas.</p>
 
-  <h2 data-zid="titulo-medio-contacto" id="medio-contacto">Medio de contacto</h2>
+  <h2 data-zid="titulo-medio-contacto" id="cat-medio_contacto">Medio de contacto</h2>
   <p class="hint" data-zid="hint-medio-contacto">Escríbeme aquí</p>
-  <ul class="extra-list" id="extras-medio-contacto" data-zid="extras-medio-contacto" aria-label="Agregados por el dueño"></ul>
   <ul class="extra-list" data-extra-cat="medio_contacto"></ul>
-  <div class="row" data-zid="medio-contacto">
+  <div class="row" data-zid="cat-medio_contacto">
     <span class="btn goldbtn" data-zid="btn-contacto-whatsapp">💬 Escríbeme por WhatsApp</span>
   </div>
 
@@ -226,7 +224,7 @@ function drawCats(cats){
   if(nav){
     nav.textContent='';
     cats.forEach(function(c){
-      var a=document.createElement('a'); a.className='btn'; a.href='#cat-'+c.slug;
+      var a=document.createElement('a'); a.className='btn'; a.href='#cat-'+c.slug; a.addEventListener('click', function(ev){ ev.preventDefault(); var t=document.getElementById('cat-'+c.slug); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); });
       a.textContent=(c.icono?c.icono+' ':'')+c.titulo;
       nav.appendChild(a);
     });
@@ -258,12 +256,10 @@ function drawCats(cats){
     cats.forEach(function(c){
       var li=document.createElement('li');
       var h=document.createElement('h3'); h.textContent=(c.icono?c.icono+' ':'')+c.titulo; li.appendChild(h);
-      if(CATS_BASE.some(function(b){return b.slug===c.slug;})){
-        var pp=document.createElement('p'); pp.textContent='Categoría fija de tu página.'; li.appendChild(pp);
-      } else {
+      {
         var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Borrar categoría';
         b.addEventListener('click', function(){
-          if(!confirm('¿Borrar esta categoría y todo lo que tenga adentro?')) return;
+          if(b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='¿Seguro? Toca otra vez'; setTimeout(function(){ b.dataset.ok=''; b.textContent='Borrar categoría'; }, 4000); return; }
           b.disabled=true;
           fetch('/api/categorias/'+encodeURIComponent(c.slug), {method:'DELETE'}).then(function(){ cargar(); });
         });
@@ -279,9 +275,11 @@ function drawItems(items){
     var list=document.querySelector('[data-extra-cat="'+v.categoria+'"]');
     if(!list) return;
     var li=document.createElement('li');
-    var h=document.createElement('h3'); h.textContent=(v.icono?v.icono+' ':'')+(v.titulo||''); li.appendChild(h);
-    if(v.texto){ var pp=document.createElement('p'); pp.textContent=v.texto; li.appendChild(pp); }
-    if(v.enlace && v.enlace.indexOf('https://')===0){ var a=document.createElement('a'); a.href=v.enlace; a.target='_blank'; a.textContent='Abrir enlace'; li.appendChild(a); }
+    var sec=document.createElement('section'); sec.className='card';
+    var h=document.createElement('h3'); h.textContent=(v.icono?v.icono+' ':'')+(v.titulo||''); sec.appendChild(h);
+    if(v.texto){ var pp=document.createElement('p'); pp.textContent=v.texto; sec.appendChild(pp); }
+    if(v.enlace && v.enlace.indexOf('https://')===0){ var a=document.createElement('a'); a.className='btn big'; a.href=v.enlace; a.target='_blank'; a.textContent='Abrir enlace'; sec.appendChild(a); }
+    li.appendChild(sec);
     list.appendChild(li);
   });
   var li2=document.getElementById('lista-items');
@@ -292,7 +290,7 @@ function drawItems(items){
       var h=document.createElement('h3'); h.textContent=(v.icono?v.icono+' ':'')+(v.titulo||''); li.appendChild(h);
       var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Borrar';
       b.addEventListener('click', function(){
-        if(!confirm('¿Borrar "'+(v.titulo||'')+'"?')) return;
+        if(b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='¿Seguro? Toca otra vez'; setTimeout(function(){ b.dataset.ok=''; b.textContent='Borrar'; }, 4000); return; }
         b.disabled=true;
         fetch('/api/items/'+v.id, {method:'DELETE'}).then(function(){ cargar(); });
       });
