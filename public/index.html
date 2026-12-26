@@ -282,6 +282,16 @@ function drawItems(items){
     var h=document.createElement('h3'); h.textContent=(v.icono?v.icono+' ':'')+(v.titulo||''); sec.appendChild(h);
     if(v.texto){ var pp=document.createElement('p'); pp.textContent=v.texto; sec.appendChild(pp); }
     if(v.enlace && v.enlace.indexOf('https://')===0){ var a=document.createElement('a'); a.className='btn big'; a.href=v.enlace; a.target='_blank'; a.textContent='Abrir enlace'; sec.appendChild(a); }
+    if(panel && !panel.hidden){
+      var bd=document.createElement('button'); bd.type='button'; bd.className='btn'; bd.textContent='🗑 Borrar';
+      bd.style.marginTop='12px';
+      bd.addEventListener('click', function(){
+        if(bd.dataset.ok!=='1'){ bd.dataset.ok='1'; bd.textContent='¿Seguro? Toca otra vez'; setTimeout(function(){ bd.dataset.ok=''; bd.textContent='🗑 Borrar'; }, 4000); return; }
+        bd.disabled=true;
+        fetch('/api/items/'+v.id, {method:'DELETE'}).then(function(){ cargar(); });
+      });
+      sec.appendChild(bd);
+    }
     li.appendChild(sec);
     list.appendChild(li);
   });
@@ -308,6 +318,7 @@ function cargar(){
     drawItems(d.items);
     var esDueno=!!d.dueno;
     if(panel) panel.hidden=!esDueno;
+    drawItems(d.items);
     if(fl){
       if(esDueno){ fl.hidden=true; fl.style.display='none'; }
       else if(d.tiene_dueno){ fl.hidden=true; fl.style.display='none'; }
