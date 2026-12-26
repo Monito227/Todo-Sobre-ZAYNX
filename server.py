@@ -26,9 +26,13 @@ def init_db():
     if kind == "pg":
         cur.execute("CREATE TABLE IF NOT EXISTS items (id SERIAL PRIMARY KEY, categoria TEXT NOT NULL, titulo TEXT NOT NULL, texto TEXT DEFAULT '', enlace TEXT DEFAULT '', icono TEXT DEFAULT '', created_at TEXT DEFAULT now()::text)")
         cur.execute("CREATE TABLE IF NOT EXISTS dueno (id INTEGER PRIMARY KEY CHECK (id=1), usuario TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, passhash TEXT NOT NULL, token_version INTEGER NOT NULL DEFAULT 1)")
+        cur.execute("CREATE TABLE IF NOT EXISTS config (id INTEGER PRIMARY KEY CHECK (id=1), titulo TEXT DEFAULT '', descripcion TEXT DEFAULT '', pie TEXT DEFAULT '')")
+        cur.execute("CREATE TABLE IF NOT EXISTS categorias_extra (slug TEXT PRIMARY KEY, titulo TEXT NOT NULL, icono TEXT DEFAULT '', subtitulo TEXT DEFAULT '', orden INTEGER DEFAULT 99)")
     else:
         cur.execute("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, categoria TEXT NOT NULL, titulo TEXT NOT NULL, texto TEXT DEFAULT '', enlace TEXT DEFAULT '', icono TEXT DEFAULT '', created_at TEXT DEFAULT (datetime('now')))")
         cur.execute("CREATE TABLE IF NOT EXISTS dueno (id INTEGER PRIMARY KEY CHECK (id=1), usuario TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, passhash TEXT NOT NULL, token_version INTEGER NOT NULL DEFAULT 1)")
+        cur.execute("CREATE TABLE IF NOT EXISTS config (id INTEGER PRIMARY KEY CHECK (id=1), titulo TEXT DEFAULT '', descripcion TEXT DEFAULT '', pie TEXT DEFAULT '')")
+        cur.execute("CREATE TABLE IF NOT EXISTS categorias_extra (slug TEXT PRIMARY KEY, titulo TEXT NOT NULL, icono TEXT DEFAULT '', subtitulo TEXT DEFAULT '', orden INTEGER DEFAULT 99)")
     conn.commit(); conn.close()
 
 def fetchone(sql, params=(), kind_hint=None):
@@ -103,7 +107,7 @@ def get_items():
     cur.execute("SELECT id, categoria, titulo, texto, enlace, icono FROM items ORDER BY id ASC")
     items = rows_to_dicts(cur, kind); conn.close()
     owner = get_owner()
-    return jsonify({"items": items, "dueno": is_owner(), "tiene_dueno": owner is not None, "usuario_dueno": owner["usuario"] if owner else None})
+    return jsonify({"items": items, "config": get_config(), "categorias": get_categorias(), "dueno": is_owner(), "tiene_dueno": owner is not None, "usuario_dueno": owner["usuario"] if owner else None})
 
 @app.route("/api/register-owner", methods=["POST"])
 def register_owner():
@@ -166,7 +170,7 @@ def add_item():
     texto = str(data.get("texto","")).strip()[:300]
     enlace = str(data.get("enlace","")).strip()[:500]
     icono = str(data.get("icono","")).strip()[:10]
-    if categoria not in VALID:
+    if categoria not in VALID and categoria not in [c["slug"] for c in get_categorias()]:
         return jsonify({"error":"Categoría no válida"}), 400
     if not titulo:
         return jsonify({"error":"Falta el título"}), 400
@@ -177,6 +181,89 @@ def add_item():
         cur.execute("INSERT INTO items (categoria,titulo,texto,enlace,icono) VALUES (%s,%s,%s,%s,%s)", (categoria,titulo,texto,enlace,icono))
     else:
         cur.execute("INSERT INTO items (categoria,titulo,texto,enlace,icono) VALUES (?,?,?,?,?)", (categoria,titulo,texto,enlace,icono))
+    conn.commit(); conn.close()
+    return jsonify({"ok": True})
+
+
+BASE_CATS = [
+    {"slug":"paginas_webs","titulo":"Páginas webs","icono":"🌐","subtitulo":""},
+    {"slug":"proyectos","titulo":"Proyectos","icono":"🚀","subtitulo":""},
+    {"slug":"redes_sociales","titulo":"Redes sociales","icono":"📱","subtitulo":""},
+    {"slug":"medio_contacto","titulo":"Medio de contacto","icono":"💬","subtitulo":""},
+]
+
+def get_config():
+    row, _ = fetchone("SELECT titulo, descripcion, pie FROM config WHERE id=1")
+    if not row:
+        return {"titulo":"✨ ZAYNX ✨","descripcion":"Soy alguien que le gusta hacer páginas webs por diversión y que le gustaría ser famoso. Me gusta Minecraft, a veces hago juegos en Roblox, y ZAYNX es mi empresa.","pie":"Creando mi propia empresa ✨ ZAYNX ✨"}
+    return {k: (row.get(k) or "") for k in ("titulo","descripcion","pie")}
+
+def get_categorias():
+    conn, kind = db_conn(); cur = conn.cursor()
+    cur.execute("SELECT slug, titulo, icono, subtitulo FROM categorias_extra ORDER BY orden ASC, slug ASC")
+    extra = rows_to_dicts(cur, kind); conn.close()
+    return BASE_CATS + extra
+
+@app.route("/api/config", methods=["POST"])
+def save_config():
+    if not is_owner():
+        return jsonify({"error":"Solo el dueño puede cambiar la página."}), 403
+    data = request.get_json(silent=True) or {}
+    titulo = str(data.get("titulo","")).strip()[:120]
+    descripcion = str(data.get("descripcion","")).strip()[:600]
+    pie = str(data.get("pie","")).strip()[:250]
+    conn, kind = db_conn(); cur = conn.cursor()
+    if kind == "pg":
+        cur.execute("INSERT INTO config (id,titulo,descripcion,pie) VALUES (1,%s,%s,%s) ON CONFLICT (id) DO UPDATE SET titulo=EXCLUDED.titulo, descripcion=EXCLUDED.descripcion, pie=EXCLUDED.pie", (titulo,descripcion,pie))
+    else:
+        cur.execute("INSERT INTO config (id,titulo,descripcion,pie) VALUES (1,?,?,?) ON CONFLICT(id) DO UPDATE SET titulo=excluded.titulo, descripcion=excluded.descripcion, pie=excluded.pie", (titulo,descripcion,pie))
+    conn.commit(); conn.close()
+    return jsonify({"ok": True})
+
+@app.route("/api/categorias", methods=["POST"])
+def add_categoria():
+    if not is_owner():
+        return jsonify({"error":"Solo el dueño puede crear categorías."}), 403
+    data = request.get_json(silent=True) or {}
+    slug = str(data.get("slug","")).strip()
+    titulo = str(data.get("titulo","")).strip()[:80]
+    icono = str(data.get("icono","")).strip()[:10]
+    subtitulo = str(data.get("subtitulo","")).strip()[:250]
+    if not titulo or not slug:
+        return jsonify({"error":"Falta el nombre de la categoría."}), 400
+    if slug in [c["slug"] for c in BASE_CATS]:
+        return jsonify({"error":"Esa categoría ya existe."}), 400
+    conn, kind = db_conn(); cur = conn.cursor()
+    try:
+        if kind == "pg":
+            cur.execute("INSERT INTO categorias_extra (slug,titulo,icono,subtitulo) VALUES (%s,%s,%s,%s)", (slug,titulo,icono,subtitulo))
+        else:
+            cur.execute("INSERT INTO categorias_extra (slug,titulo,icono,subtitulo) VALUES (?,?,?,?)", (slug,titulo,icono,subtitulo))
+        conn.commit()
+    except Exception:
+        conn.close()
+        return jsonify({"error":"Esa categoría ya existe o hubo un error."}), 400
+    conn.close()
+    return jsonify({"ok": True, "slug": slug})
+
+@app.route("/api/categorias/<slug>", methods=["DELETE"])
+def del_categoria(slug):
+    if not is_owner():
+        return jsonify({"error":"Solo el dueño puede borrar categorías."}), 403
+    if slug in [c["slug"] for c in BASE_CATS]:
+        return jsonify({"error":"Las categorías fijas no se borran."}), 400
+    conn, kind = db_conn(); cur = conn.cursor()
+    cur.execute("DELETE FROM items WHERE categoria=%s" if kind=="pg" else "DELETE FROM items WHERE categoria=?", (slug,))
+    cur.execute("DELETE FROM categorias_extra WHERE slug=%s" if kind=="pg" else "DELETE FROM categorias_extra WHERE slug=?", (slug,))
+    conn.commit(); conn.close()
+    return jsonify({"ok": True})
+
+@app.route("/api/items/<int:item_id>", methods=["DELETE"])
+def del_item(item_id):
+    if not is_owner():
+        return jsonify({"error":"Solo el dueño puede borrar."}), 403
+    conn, kind = db_conn(); cur = conn.cursor()
+    cur.execute("DELETE FROM items WHERE id=%s" if kind=="pg" else "DELETE FROM items WHERE id=?", (item_id,))
     conn.commit(); conn.close()
     return jsonify({"ok": True})
 
