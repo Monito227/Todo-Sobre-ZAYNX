@@ -62,8 +62,8 @@
 <body id="top">
 <main class="wrap">
   <header data-zid="encabezado-principal" style="scroll-margin-top:20px">
-  <h1 data-zid="titulo"><span class="titulo-line"><span class="gold">✨</span> ZAYNX <span class="gold">✨</span></span></h1>
-  <p class="mini-desc" data-zid="mini-descripcion">Soy alguien que le gusta hacer páginas webs por diversión y que le gustaría ser famoso. Me gusta Minecraft, a veces hago juegos en Roblox, y ZAYNX es mi empresa.</p>
+  <h1 id="titulo-principal" data-zid="titulo"><span class="titulo-line"><span class="gold">✨</span> ZAYNX <span class="gold">✨</span></span></h1>
+  <p class="mini-desc" id="mini-desc-principal" data-zid="mini-descripcion">Soy alguien que le gusta hacer páginas webs por diversión y que le gustaría ser famoso. Me gusta Minecraft, a veces hago juegos en Roblox, y ZAYNX es mi empresa.</p>
 
   <nav class="row cats-only" data-zid="categorias" aria-label="Secciones de ZAYNX">
     <a class="btn" data-zid="cat-paginas-webs" href="#paginas-webs">🌐 Páginas webs</a>
@@ -79,6 +79,7 @@
   <h2 data-zid="titulo-paginas-webs" id="paginas-webs">Páginas webs</h2>
   <p class="hint" data-zid="hint-paginas-webs">Las páginas de mi empresa</p>
   <ul class="extra-list" id="extras-paginas-webs" data-zid="extras-paginas-webs" aria-label="Agregados por el dueño"></ul>
+  <ul class="extra-list" data-extra-cat="paginas_webs"></ul>
   <section class="card" data-zid="web-zaynx">
     <h3>✨ ZAYNX Store</h3>
     <p>La tienda de mi empresa: descargas, portadas y categorías.</p>
@@ -97,6 +98,7 @@
   <h2 data-zid="titulo-proyectos" id="proyectos">Proyectos</h2>
   <p class="hint" data-zid="hint-proyectos">Lo que estoy creando</p>
   <ul class="extra-list" id="extras-proyectos" data-zid="extras-proyectos" aria-label="Agregados por el dueño"></ul>
+  <ul class="extra-list" data-extra-cat="proyectos"></ul>
   <section class="card" data-zid="proyecto-zonkiva">
     <h3>💬 Zonkiva</h3>
     <p>Mi app tipo Discord para Android, en proceso.</p>
@@ -109,42 +111,22 @@
   <h2 data-zid="titulo-redes-sociales" id="redes-sociales">Redes sociales</h2>
   <p class="hint" data-zid="hint-redes-sociales">Ahí me encuentras</p>
   <ul class="extra-list" id="extras-redes-sociales" data-zid="extras-redes-sociales" aria-label="Agregados por el dueño"></ul>
+  <ul class="extra-list" data-extra-cat="redes_sociales"></ul>
   <div class="row" data-zid="redes-sociales">
     <a class="btn" data-zid="red-tiktok" href="#redes-sociales">🎬 TikTok</a>
-    <a class="btn" data-zid="red-whatsapp" href="https://wa.me/527761093883">💬 WhatsApp</a>
+    <span class="btn">💬 WhatsApp</span>
   </div>
   <p class="hint" data-zid="tiktok-text" style="margin-top:12px">En TikTok subo mi serie haciendo páginas web divertidas.</p>
 
   <h2 data-zid="titulo-medio-contacto" id="medio-contacto">Medio de contacto</h2>
   <p class="hint" data-zid="hint-medio-contacto">Escríbeme aquí</p>
   <ul class="extra-list" id="extras-medio-contacto" data-zid="extras-medio-contacto" aria-label="Agregados por el dueño"></ul>
+  <ul class="extra-list" data-extra-cat="medio_contacto"></ul>
   <div class="row" data-zid="medio-contacto">
-    <a class="btn goldbtn" data-zid="btn-contacto-whatsapp" href="https://wa.me/527761093883">💬 Escríbeme por WhatsApp</a>
+    <span class="btn goldbtn" data-zid="btn-contacto-whatsapp">💬 Escríbeme por WhatsApp</span>
   </div>
 
   
-  <form id="form-categorias" class="owner-form" data-zid="form-solo-dueno" hidden>
-    <h2 style="margin-top:0">Añadir a una categoría</h2>
-    <p class="owner-note">Solo tú, como dueño de ZAYNX, ves y usas este formulario. Los visitantes solo pueden ver lo agregado.</p>
-    <label for="f-categoria">Categoría</label>
-    <select id="f-categoria" name="categoria" required>
-      <option value="paginas_webs">Páginas webs</option>
-      <option value="proyectos">Proyectos</option>
-      <option value="redes_sociales">Redes sociales</option>
-      <option value="medio_contacto">Medio de contacto</option>
-    </select>
-    <label for="f-icono">Emoji (opcional)</label>
-    <input id="f-icono" name="icono" maxlength="10">
-    <label for="f-titulo">Título</label>
-    <input id="f-titulo" name="titulo" maxlength="120" required>
-    <label for="f-texto">Descripción (opcional)</label>
-    <input id="f-texto" name="texto" maxlength="300">
-    <label for="f-enlace">Enlace (opcional, empieza con https://)</label>
-    <input id="f-enlace" name="enlace" maxlength="500">
-    <button type="submit">Añadir ✨</button>
-    <p id="form-error" role="alert" style="color:#fda4af;font-weight:700"></p>
-  </form>
-
   </section>
   
   <p id="msg-aviso" role="status" style="color:#fda4af;font-weight:700;text-align:center"></p>
@@ -158,88 +140,223 @@
     <label style="font-weight:700"><input type="checkbox" id="l-recordar" checked style="width:auto;min-height:auto"> Recordar mi cuenta siempre</label>
     <button type="submit" id="btn-login">Crear cuenta ✨</button>
   </form>
-  <form id="form-categorias" class="owner-form" data-zid="form-solo-dueno" hidden>
-    <h2 style="margin-top:0">Añadir a una categoría</h2>
-    <p class="owner-note">Solo tú puedes añadir. Los visitantes solo ven lo agregado.</p>
-    <label for="f-categoria">Categoría</label>
-    <select id="f-categoria" required>
-      <option value="paginas_webs">Páginas webs</option>
-      <option value="proyectos">Proyectos</option>
-      <option value="redes_sociales">Redes sociales</option>
-      <option value="medio_contacto">Medio de contacto</option>
-    </select>
-    <label for="f-icono">Emoji (opcional)</label>
-    <input id="f-icono" maxlength="10">
-    <label for="f-titulo">Título</label>
-    <input id="f-titulo" maxlength="120" required>
-    <label for="f-texto">Descripción (opcional)</label>
-    <input id="f-texto" maxlength="300">
-    <label for="f-enlace">Enlace (opcional, empieza con https://)</label>
-    <input id="f-enlace" maxlength="500">
-    <button type="submit">Añadir ✨</button>
-    <button type="button" id="btn-salir" style="background:#fff">Cerrar sesión</button>
-  </form>
+  <div id="secciones-dinamicas"></div>
+  
+  <section id="panel-admin" class="owner-form" data-zid="panel-admin" hidden>
+    <h2 style="margin-top:0">Panel del dueño 👑</h2>
+    <p class="owner-note">Solo tú ves esto. Todo lo que cambies aquí se guarda y se ve en tu página para todos.</p>
 
-  <footer data-zid="footer">✨ ZAYNX ✨ — Mi empresa, hecha por Said</footer>
+    <h3 style="color:#facc15;margin-top:22px">1. Título y descripción</h3>
+    <form id="f-titulo-desc">
+      <label for="a-titulo">Título principal</label>
+      <input id="a-titulo" maxlength="80">
+      <label for="a-desc">Mini descripción</label>
+      <input id="a-desc" maxlength="400">
+      <label for="a-pie">Texto del pie (abajo)</label>
+      <input id="a-pie" maxlength="200">
+      <button type="submit">Guardar título y descripción</button>
+    </form>
+
+    <h3 style="color:#facc15;margin-top:26px">2. Añadir cosa a una categoría</h3>
+    <form id="f-item">
+      <label for="i-categoria">Categoría</label>
+      <select id="i-categoria"></select>
+      <label for="i-icono">Emoji (opcional)</label>
+      <input id="i-icono" maxlength="10">
+      <label for="i-titulo">Título</label>
+      <input id="i-titulo" maxlength="120" required>
+      <label for="i-texto">Descripción (opcional)</label>
+      <input id="i-texto" maxlength="300">
+      <label for="i-enlace">Enlace (opcional, https://)</label>
+      <input id="i-enlace" maxlength="500">
+      <button type="submit">Añadir ✨</button>
+    </form>
+    <ul class="extra-list" id="lista-items"></ul>
+
+    <h3 style="color:#facc15;margin-top:26px">3. Nueva categoría</h3>
+    <form id="f-nueva-cat">
+      <label for="n-titulo">Nombre de la categoría</label>
+      <input id="n-titulo" maxlength="60" required>
+      <label for="n-icono">Emoji (opcional)</label>
+      <input id="n-icono" maxlength="10">
+      <label for="n-sub">Texto chiquito bajo el título (opcional)</label>
+      <input id="n-sub" maxlength="200">
+      <button type="submit">Crear categoría</button>
+    </form>
+    <ul class="extra-list" id="lista-categorias"></ul>
+
+    <button type="button" id="btn-salir" style="background:#fff">Cerrar sesión</button>
+  </section>
+
+  <footer id="pie-pagina" data-zid="footer">Creando mi propia empresa ✨ ZAYNX ✨</footer>
 </main>
 
 
 
 <script>
-var lists = {
-  paginas_webs: document.getElementById('extras-paginas-webs'),
-  proyectos: document.getElementById('extras-proyectos'),
-  redes_sociales: document.getElementById('extras-redes-sociales'),
-  medio_contacto: document.getElementById('extras-medio-contacto')
-};
-var fl=document.getElementById('form-login'), fa=document.getElementById('form-categorias'), aviso=document.getElementById('msg-aviso');
-function txt(el,t){ if(el) el.textContent=t; }
+var aviso=document.getElementById('msg-aviso');
+var fl=document.getElementById('form-login');
+var panel=document.getElementById('panel-admin');
+var selCat=document.getElementById('i-categoria');
+function txt(t){ if(aviso) aviso.textContent=t||''; }
+function slugify(t){ return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40); }
+var CATS_BASE=[
+  {slug:'paginas_webs', titulo:'Páginas webs', icono:'🌐'},
+  {slug:'proyectos', titulo:'Proyectos', icono:'🚀'},
+  {slug:'redes_sociales', titulo:'Redes sociales', icono:'📱'},
+  {slug:'medio_contacto', titulo:'Medio de contacto', icono:'💬'}
+];
+function applyConfig(cfg){
+  cfg = cfg || {};
+  if(cfg.titulo){
+    var h=document.getElementById('titulo-principal');
+    if(h){ h.textContent=''; var sp=document.createElement('span'); sp.className='titulo-line'; sp.textContent=cfg.titulo; h.appendChild(sp); }
+    document.title=cfg.titulo;
+  }
+  if(cfg.descripcion){ var d=document.getElementById('mini-desc-principal'); if(d) d.textContent=cfg.descripcion; }
+  if(cfg.pie){ var f=document.getElementById('pie-pagina'); if(f) f.textContent=cfg.pie; }
+  var at=document.getElementById('a-titulo'), ad=document.getElementById('a-desc'), ap=document.getElementById('a-pie');
+  if(at && document.activeElement!==at) at.value=cfg.titulo||'';
+  if(ad && document.activeElement!==ad) ad.value=cfg.descripcion||'';
+  if(ap && document.activeElement!==ap) ap.value=cfg.pie||'';
+}
+function drawCats(cats){
+  // botones superiores
+  var nav=document.querySelector('nav[data-zid="categorias"]');
+  if(nav){
+    nav.textContent='';
+    cats.forEach(function(c){
+      var a=document.createElement('a'); a.className='btn'; a.href='#cat-'+c.slug;
+      a.textContent=(c.icono?c.icono+' ':'')+c.titulo;
+      nav.appendChild(a);
+    });
+  }
+  // select del panel
+  if(selCat){
+    selCat.textContent='';
+    cats.forEach(function(c){
+      var o=document.createElement('option'); o.value=c.slug; o.textContent=(c.icono?c.icono+' ':'')+c.titulo; selCat.appendChild(o);
+    });
+  }
+  // secciones dinamicas (categorias nuevas)
+  var cont=document.getElementById('secciones-dinamicas');
+  if(cont){
+    cont.textContent='';
+    cats.forEach(function(c){
+      if(CATS_BASE.some(function(b){return b.slug===c.slug;})) return;
+      var sec=document.createElement('section');
+      var h2=document.createElement('h2'); h2.id='cat-'+c.slug; h2.textContent=c.titulo; sec.appendChild(h2);
+      if(c.subtitulo){ var pp=document.createElement('p'); pp.className='hint'; pp.textContent=c.subtitulo; sec.appendChild(pp); }
+      var ul=document.createElement('ul'); ul.className='extra-list'; ul.setAttribute('data-extra-cat', c.slug); sec.appendChild(ul);
+      cont.appendChild(sec);
+    });
+  }
+  // lista administrable en el panel
+  var lc=document.getElementById('lista-categorias');
+  if(lc){
+    lc.textContent='';
+    cats.forEach(function(c){
+      var li=document.createElement('li');
+      var h=document.createElement('h3'); h.textContent=(c.icono?c.icono+' ':'')+c.titulo; li.appendChild(h);
+      if(CATS_BASE.some(function(b){return b.slug===c.slug;})){
+        var pp=document.createElement('p'); pp.textContent='Categoría fija de tu página.'; li.appendChild(pp);
+      } else {
+        var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Borrar categoría';
+        b.addEventListener('click', function(){
+          if(!confirm('¿Borrar esta categoría y todo lo que tenga adentro?')) return;
+          b.disabled=true;
+          fetch('/api/categorias/'+encodeURIComponent(c.slug), {method:'DELETE'}).then(function(){ cargar(); });
+        });
+        li.appendChild(b);
+      }
+      lc.appendChild(li);
+    });
+  }
+}
 function drawItems(items){
-  Object.keys(lists).forEach(function(k){ var l=lists[k]; if(l) l.textContent=''; });
+  document.querySelectorAll('[data-extra-cat]').forEach(function(l){ l.textContent=''; });
   (items||[]).forEach(function(v){
-    var list=lists[v.categoria]; if(!list) return;
+    var list=document.querySelector('[data-extra-cat="'+v.categoria+'"]');
+    if(!list) return;
     var li=document.createElement('li');
     var h=document.createElement('h3'); h.textContent=(v.icono?v.icono+' ':'')+(v.titulo||''); li.appendChild(h);
     if(v.texto){ var pp=document.createElement('p'); pp.textContent=v.texto; li.appendChild(pp); }
     if(v.enlace && v.enlace.indexOf('https://')===0){ var a=document.createElement('a'); a.href=v.enlace; a.target='_blank'; a.textContent='Abrir enlace'; li.appendChild(a); }
     list.appendChild(li);
   });
+  var li2=document.getElementById('lista-items');
+  if(li2){
+    li2.textContent='';
+    (items||[]).forEach(function(v){
+      var li=document.createElement('li');
+      var h=document.createElement('h3'); h.textContent=(v.icono?v.icono+' ':'')+(v.titulo||''); li.appendChild(h);
+      var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Borrar';
+      b.addEventListener('click', function(){
+        if(!confirm('¿Borrar "'+(v.titulo||'')+'"?')) return;
+        b.disabled=true;
+        fetch('/api/items/'+v.id, {method:'DELETE'}).then(function(){ cargar(); });
+      });
+      li.appendChild(b); li2.appendChild(li);
+    });
+  }
 }
 function cargar(){
   return fetch('/api/items').then(function(r){return r.json();}).then(function(d){
+    applyConfig(d.config);
+    drawCats(d.categorias && d.categorias.length ? d.categorias : CATS_BASE);
     drawItems(d.items);
-    var esDueno = !!d.dueno;
-    if(fl) fl.hidden = esDueno;
-    if(fa) fa.hidden = !esDueno;
-    var lt=document.getElementById('login-titulo'), lx=document.getElementById('login-texto'), lb=document.getElementById('btn-login');
-    if(lt && lx && lb){
-      if(d.tiene_dueno){ lt.textContent='Iniciar sesión'; lx.textContent='Entra con tu cuenta de dueño para añadir cosas.'; lb.textContent='Entrar ✨'; }
-      else { lt.textContent='Crear cuenta de dueño'; lx.textContent='Crea tu cuenta de dueño:'; lb.textContent='Crear cuenta ✨'; }
+    var esDueno=!!d.dueno;
+    if(panel) panel.hidden=!esDueno;
+    if(fl){
+      if(esDueno){ fl.hidden=true; fl.style.display='none'; }
+      else if(d.tiene_dueno){ fl.hidden=true; fl.style.display='none'; }
+      else { fl.hidden=false; fl.style.display=''; }
     }
-    // Visitantes: si ya existe cuenta de dueno y no eres el dueno, no se muestra NI iniciar sesion
-    if(fl && d.tiene_dueno && !esDueno){ fl.hidden = true; fl.style.display='none'; }
-    else if(fl){ fl.style.display=''; }
   }).catch(function(){});
 }
 if(fl) fl.addEventListener('submit', function(e){
-  e.preventDefault(); txt(aviso,'');
+  e.preventDefault(); txt('');
   var usu=document.getElementById('l-usuario').value, cla=document.getElementById('l-clave').value, rec=document.getElementById('l-recordar').checked;
-  var ruta = (document.getElementById('login-titulo').textContent.indexOf('Crear')===0) ? '/api/register-owner' : '/api/login';
-  fetch(ruta, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({usuario:usu, password:cla, recordar:rec})})
+  fetch('/api/register-owner', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({usuario:usu, password:cla, recordar:rec})})
     .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
-    .then(function(x){ if(x.ok){ document.getElementById('l-clave').value=''; cargar(); } else { txt(aviso, x.d.error||'Algo salió mal'); } })
-    .catch(function(){ txt(aviso,'No se pudo conectar con el servidor'); });
+    .then(function(x){ if(x.ok){ document.getElementById('l-clave').value=''; cargar(); } else { txt(x.d.error||'Algo salió mal'); } })
+    .catch(function(){ txt('No se pudo conectar con el servidor'); });
 });
+var fTitulo=document.getElementById('f-titulo-desc');
+if(fTitulo) fTitulo.addEventListener('submit', function(e){
+  e.preventDefault(); txt('');
+  var btn=fTitulo.querySelector('button'); btn.disabled=true;
+  fetch('/api/config', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+    titulo: document.getElementById('a-titulo').value,
+    descripcion: document.getElementById('a-desc').value,
+    pie: document.getElementById('a-pie').value
+  })}).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+  .then(function(x){ btn.disabled=false; if(x.ok){ txt('Guardado ✅'); cargar(); } else { txt(x.d.error||'No se pudo guardar'); } })
+  .catch(function(){ btn.disabled=false; txt('No se pudo conectar'); });
 });
-if(fa) fa.addEventListener('submit', function(e){
-  e.preventDefault(); txt(aviso,'');
-  var values={categoria:document.getElementById('f-categoria').value, titulo:document.getElementById('f-titulo').value,
-    icono:document.getElementById('f-icono').value, texto:document.getElementById('f-texto').value, enlace:document.getElementById('f-enlace').value};
-  var btn=fa.querySelector('button[type=submit]'); btn.disabled=true;
+var fItem=document.getElementById('f-item');
+if(fItem) fItem.addEventListener('submit', function(e){
+  e.preventDefault(); txt('');
+  var btn=fItem.querySelector('button'); btn.disabled=true;
+  var values={categoria:document.getElementById('i-categoria').value, titulo:document.getElementById('i-titulo').value,
+    icono:document.getElementById('i-icono').value, texto:document.getElementById('i-texto').value, enlace:document.getElementById('i-enlace').value};
   fetch('/api/items', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(values)})
-    .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
-    .then(function(x){ btn.disabled=false; if(x.ok){ fa.reset(); cargar(); } else { txt(aviso, x.d.error||'No se pudo añadir'); } })
-    .catch(function(){ btn.disabled=false; txt(aviso,'No se pudo conectar con el servidor'); });
+  .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+  .then(function(x){ btn.disabled=false; if(x.ok){ fItem.reset(); cargar(); } else { txt(x.d.error||'No se pudo añadir'); } })
+  .catch(function(){ btn.disabled=false; txt('No se pudo conectar'); });
+});
+var fCat=document.getElementById('f-nueva-cat');
+if(fCat) fCat.addEventListener('submit', function(e){
+  e.preventDefault(); txt('');
+  var btn=fCat.querySelector('button'); btn.disabled=true;
+  var titulo=document.getElementById('n-titulo').value;
+  fetch('/api/categorias', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+    slug: slugify(titulo), titulo: titulo,
+    icono: document.getElementById('n-icono').value,
+    subtitulo: document.getElementById('n-sub').value
+  })}).then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+  .then(function(x){ btn.disabled=false; if(x.ok){ fCat.reset(); cargar(); } else { txt(x.d.error||'No se pudo crear'); } })
+  .catch(function(){ btn.disabled=false; txt('No se pudo conectar'); });
 });
 var salir=document.getElementById('btn-salir');
 if(salir) salir.addEventListener('click', function(){ fetch('/api/logout',{method:'POST'}).then(cargar); });
