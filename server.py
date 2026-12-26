@@ -28,11 +28,13 @@ def init_db():
         cur.execute("CREATE TABLE IF NOT EXISTS dueno (id INTEGER PRIMARY KEY CHECK (id=1), usuario TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, passhash TEXT NOT NULL, token_version INTEGER NOT NULL DEFAULT 1)")
         cur.execute("CREATE TABLE IF NOT EXISTS config (id INTEGER PRIMARY KEY CHECK (id=1), titulo TEXT DEFAULT '', descripcion TEXT DEFAULT '', pie TEXT DEFAULT '')")
         cur.execute("CREATE TABLE IF NOT EXISTS categorias_extra (slug TEXT PRIMARY KEY, titulo TEXT NOT NULL, icono TEXT DEFAULT '', subtitulo TEXT DEFAULT '', orden INTEGER DEFAULT 99)")
+        cur.execute("CREATE TABLE IF NOT EXISTS categorias_borradas (slug TEXT PRIMARY KEY)")
     else:
         cur.execute("CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY AUTOINCREMENT, categoria TEXT NOT NULL, titulo TEXT NOT NULL, texto TEXT DEFAULT '', enlace TEXT DEFAULT '', icono TEXT DEFAULT '', created_at TEXT DEFAULT (datetime('now')))")
         cur.execute("CREATE TABLE IF NOT EXISTS dueno (id INTEGER PRIMARY KEY CHECK (id=1), usuario TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, passhash TEXT NOT NULL, token_version INTEGER NOT NULL DEFAULT 1)")
         cur.execute("CREATE TABLE IF NOT EXISTS config (id INTEGER PRIMARY KEY CHECK (id=1), titulo TEXT DEFAULT '', descripcion TEXT DEFAULT '', pie TEXT DEFAULT '')")
         cur.execute("CREATE TABLE IF NOT EXISTS categorias_extra (slug TEXT PRIMARY KEY, titulo TEXT NOT NULL, icono TEXT DEFAULT '', subtitulo TEXT DEFAULT '', orden INTEGER DEFAULT 99)")
+        cur.execute("CREATE TABLE IF NOT EXISTS categorias_borradas (slug TEXT PRIMARY KEY)")
     conn.commit(); conn.close()
 
 def fetchone(sql, params=(), kind_hint=None):
@@ -202,7 +204,10 @@ def get_categorias():
     conn, kind = db_conn(); cur = conn.cursor()
     cur.execute("SELECT slug, titulo, icono, subtitulo FROM categorias_extra ORDER BY orden ASC, slug ASC")
     extra = rows_to_dicts(cur, kind); conn.close()
-    return BASE_CATS + extra
+    conn, kind = db_conn(); cur = conn.cursor()
+    cur.execute("SELECT slug FROM categorias_borradas")
+    borradas = set(r[0] for r in cur.fetchall()); conn.close()
+    return [c for c in BASE_CATS if c["slug"] not in borradas] + extra
 
 @app.route("/api/config", methods=["POST"])
 def save_config():
@@ -231,7 +236,7 @@ def add_categoria():
     subtitulo = str(data.get("subtitulo","")).strip()[:250]
     if not titulo or not slug:
         return jsonify({"error":"Falta el nombre de la categoría."}), 400
-    if slug in [c["slug"] for c in BASE_CATS]:
+    if slug in [c["slug"] for c in get_categorias()]:
         return jsonify({"error":"Esa categoría ya existe."}), 400
     conn, kind = db_conn(); cur = conn.cursor()
     try:
@@ -250,11 +255,15 @@ def add_categoria():
 def del_categoria(slug):
     if not is_owner():
         return jsonify({"error":"Solo el dueño puede borrar categorías."}), 403
-    if slug in [c["slug"] for c in BASE_CATS]:
-        return jsonify({"error":"Las categorías fijas no se borran."}), 400
     conn, kind = db_conn(); cur = conn.cursor()
     cur.execute("DELETE FROM items WHERE categoria=%s" if kind=="pg" else "DELETE FROM items WHERE categoria=?", (slug,))
-    cur.execute("DELETE FROM categorias_extra WHERE slug=%s" if kind=="pg" else "DELETE FROM categorias_extra WHERE slug=?", (slug,))
+    if slug in [c["slug"] for c in BASE_CATS]:
+        if kind == "pg":
+            cur.execute("INSERT INTO categorias_borradas (slug) VALUES (%s) ON CONFLICT (slug) DO NOTHING", (slug,))
+        else:
+            cur.execute("INSERT OR IGNORE INTO categorias_borradas (slug) VALUES (?)", (slug,))
+    else:
+        cur.execute("DELETE FROM categorias_extra WHERE slug=%s" if kind=="pg" else "DELETE FROM categorias_extra WHERE slug=?", (slug,))
     conn.commit(); conn.close()
     return jsonify({"ok": True})
 
