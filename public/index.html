@@ -47,7 +47,10 @@
 
   [hidden]{display:none !important}
   .extra-list{list-style:none;margin:14px auto;max-width:560px;padding:0;text-align:left}
-  .extra-list li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:22px 18px;margin:16px auto;max-width:560px;color:#e2e8f0}
+  .extra-list{list-style:none;margin:0 auto;padding:0;max-width:560px}
+  .extra-list li{list-style:none;margin:0;padding:0;background:none;border:none}
+  .extra-list .card{margin:16px auto}
+  #lista-items li,#lista-categorias li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px 16px;margin:10px 0;color:#e2e8f0}
   .extra-list h3{color:#facc15;margin:0 0 6px;font-size:20px}
   .extra-list p{margin:0 0 8px}
   .extra-list a{color:#facc15;font-weight:800}
@@ -80,7 +83,6 @@
   <section class="aparte" data-zid="secciones-abajo">
   <h2 data-zid="titulo-paginas-webs" id="cat-paginas_webs">Páginas webs</h2>
   <p class="hint" data-zid="hint-paginas-webs">Las páginas de mi empresa</p>
-  <ul class="extra-list" data-extra-cat="paginas_webs"></ul>
   <section class="card" data-zid="web-zaynx">
     <h3>✨ ZAYNX Store</h3>
     <p>La tienda de mi empresa: descargas, portadas y categorías.</p>
@@ -95,10 +97,10 @@
     <h3>🎵 Playlist Mood</h3>
     <p>Pega un enlace de Spotify y descubre la emoción de tus canciones.</p>
   </section>
+  <ul class="extra-list" data-extra-cat="paginas_webs"></ul>
 
   <h2 data-zid="titulo-proyectos" id="cat-proyectos">Proyectos</h2>
   <p class="hint" data-zid="hint-proyectos">Lo que estoy creando</p>
-  <ul class="extra-list" data-extra-cat="proyectos"></ul>
   <section class="card" data-zid="proyecto-zonkiva">
     <h3>💬 Zonkiva</h3>
     <p>Mi app tipo Discord para Android, en proceso.</p>
@@ -107,19 +109,19 @@
     <h3>🎬 Mi serie de TikTok</h3>
     <p>"Haciendo páginas web divertidas hasta hacerme famoso".</p>
   </section>
+  <ul class="extra-list" data-extra-cat="proyectos"></ul>
 
   <h2 data-zid="titulo-redes-sociales" id="cat-redes_sociales">Redes sociales</h2>
   <p class="hint" data-zid="hint-redes-sociales">Ahí me encuentras</p>
-  <ul class="extra-list" data-extra-cat="redes_sociales"></ul>
   <div class="row" data-zid="cat-redes_sociales">
     <a class="btn" data-zid="red-tiktok" href="#redes-sociales">🎬 TikTok</a>
     <span class="btn">💬 WhatsApp</span>
   </div>
   <p class="hint" data-zid="tiktok-text" style="margin-top:12px">En TikTok subo mi serie haciendo páginas web divertidas.</p>
+  <ul class="extra-list" data-extra-cat="redes_sociales"></ul>
 
   <h2 data-zid="titulo-medio-contacto" id="cat-medio_contacto">Medio de contacto</h2>
   <p class="hint" data-zid="hint-medio-contacto">Escríbeme aquí</p>
-  <ul class="extra-list" data-extra-cat="medio_contacto"></ul>
   <div class="row" data-zid="cat-medio_contacto">
     <span class="btn goldbtn" data-zid="btn-contacto-whatsapp">💬 Escríbeme por WhatsApp</span>
   </div>
@@ -186,6 +188,7 @@
     <button type="button" id="btn-salir" style="background:#fff">Cerrar sesión</button>
   </section>
 
+  <ul class="extra-list" data-extra-cat="medio_contacto"></ul>
   <footer id="pie-pagina" data-zid="footer">Creando mi propia empresa ✨ ZAYNX ✨</footer>
 </main>
 
